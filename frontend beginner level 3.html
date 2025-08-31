@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f5f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      background: #28a745;
+      color: white;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Tip Calculator</h2>
+    <p>Enter the bill amount and tip percentage to calculate the total.</p>
+
+    <label for="bill">Bill amount:</label>
+    <input type="number" id="bill" placeholder="Enter bill amount">
+
+    <label for="tip">Tip percentage:</label>
+    <input type="number" id="tip" placeholder="Enter tip percentage">
+
+    <button onclick="calculateTip()">Calculate</button>
+
+    <div class="result" id="result">Total: $0.00</div>
+  </div>
+
+  <script>
+    function calculateTip() {
+      const bill = parseFloat(document.getElementById('bill').value);
+      const tipPercent = parseFloat(document.getElementById('tip').value);
+
+      if (isNaN(bill) || isNaN(tipPercent)) {
+        document.getElementById('result').innerText = "Please enter valid numbers.";
+        return;
+      }
+
+      const tip = bill * (tipPercent / 100);
+      const total = bill + tip;
+
+      document.getElementById('result').innerText = `Total: $${total.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
